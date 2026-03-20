@@ -1,0 +1,79 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Content */
+  --content-primary: #ffffff;
+  --content-secondary: #c7c9cc;
+  --content-tertiary: #d9d9d9;
+  --content-brand: #c58de7;
+  --color-inverse: #030203;
+
+  /* Background */
+  --background-primary: #020202;
+  --background-secondary: #111012;
+  --background-tertiary: #24222e;
+  --background-brand: #c58de7;
+  --background-gray: #3d3d3d;
+
+  /* Accent */
+  --accent-pink: #d586e0;
+  --accent-blue: #91a1fa;
+  --accent-green: #77c0a7;
+  --accent-lime: #d1dc97;
+  --accent-red: #e9a9b3;
+
+  /* Gradients */
+  /* gradient-border: mistura de verde, lima, rosa e azul conforme os códigos listados */
+  --gradient-border: linear-gradient(
+    to right,
+    #77c0a1 0%,
+    #d1dc97 14.34%,
+    #e9a9b3 37.15%,
+    #d586e0 65.71%,
+    #91a1fa 84.58%
+  );
+  /* gradient-background */
+  --gradient-background: linear-gradient(to right, #d586e0 0%, #91a1fa 98.93%);
+
+  /* gradient-content */
+  --gradient-content: linear-gradient(to bottom, #c7c9cc 0%, #3d3d3d 100%);
+
+  /* Typography */
+  --ff-roboto-flex: "Roboto Flex", sans-serif;
+  --ff-roboto-mono: "Roboto Mono", monospace;
+  --ff-sora: "Sora", sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+}
+
+body {
+  max-width: 32rem;
+  width: 100%;
+  font: 400 0.875rem/1.5 var(--ff-roboto-flex);
+  color: var(--content-tertiary);
+  background: var(--background-primary) url(../assets/background.svg) center /
+    contain no-repeat;
+}
+
+.h1 {
+  font: 700 2.5rem/1.3 var(--ff-sora);
+  color: var(--content-primary);
+}
+
+.h2 {
+  font: 700 1.25rem/1.5 var(--ff-roboto-flex);
+  color: var(--content-primary);
+}
+
+.subtitle {
+  font: 400 1rem/1.5 var(--ff-roboto-mono);
+  color: var(--content-secondary);
+}
