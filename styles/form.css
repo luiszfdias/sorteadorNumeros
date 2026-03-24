@@ -1,0 +1,49 @@
+.form {
+  display: grid;
+  margin: 1.5rem;
+  gap: 2.5rem;
+
+  & legend {
+    gap: .125rem;
+  }
+}
+
+.fieldset-contain {
+  border: none;
+  outline: none;
+}
+
+.contain-draw{
+  display: grid;
+  grid-auto-flow: column;
+  margin-block: 2.5rem;
+  align-items: start;
+  
+
+  & .num-draw {
+    display: grid;
+    grid-auto-flow: row;
+    width: 5.375rem;
+    gap: .5rem;
+    text-transform: uppercase;
+
+    & label {
+      justify-content: center;
+      font-size: var(--text-md);
+      font-weight: 700;
+    }
+
+    & input[type="text"] {
+      width: 5.375rem;
+      outline: none;
+      border: none;
+     
+      background-color: transparent;
+      color: var(--content-primary);
+
+      text-align: center;
+      font-size: 2rem;
+    }
+  }
+ 
+}

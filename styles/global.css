@@ -57,10 +57,18 @@
 body {
   max-width: 32rem;
   width: 100%;
-  font: 400 0.875rem/1.5 var(--ff-roboto-flex);
+  display: grid;
+  align-items: start; 
+  margin-inline: auto;
+  padding: 2rem;
+  overflow-x: hidden;
+  
   color: var(--content-tertiary);
   background: var(--background-primary) url(../assets/background.svg) center /
-    contain no-repeat;
+  cover no-repeat;
+  
+  font: 400 0.875rem/1.5 var(--ff-roboto-flex);
+
 }
 
 .h1 {
@@ -70,10 +78,32 @@ body {
 
 .h2 {
   font: 700 1.25rem/1.5 var(--ff-roboto-flex);
+  text-transform: uppercase; 
   color: var(--content-primary);
 }
 
 .subtitle {
   font: 400 1rem/1.5 var(--ff-roboto-mono);
   color: var(--content-secondary);
+}
+
+label {
+  display: flex;
+  font: 400 0.875rem/1.5 var(--ff-roboto-flex);
+}
+
+
+.header {
+  max-width:32rem;
+  width:100%;
+  display:grid;
+  padding-bottom: 1.5rem;  
+  gap: .5rem;
+  & #logo {
+    margin-inline: auto;
+  }
+
+  & h1 {
+    text-transform: uppercase;
+  }
 }
