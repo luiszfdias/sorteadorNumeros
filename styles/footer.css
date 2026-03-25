@@ -1,0 +1,20 @@
+footer {
+
+  & .info-wrapper{
+  margin-top: 2rem;
+  gap: 2rem;
+
+ 
+    & .info-header {
+      display: flex;
+      gap: .5rem;
+
+      color: var(--content-brand);
+
+      & h3{
+      font: 600 0.875rem/1.5 var(--ff-roboto-flex);
+      }
+
+    }
+  }
+}
