@@ -42,7 +42,7 @@
   --gradient-background: linear-gradient(to right, #d586e0 0%, #91a1fa 98.93%);
 
   /* gradient-content */
-  --gradient-content: linear-gradient(to bottom, #c7c9cc 0%, #3d3d3d 100%);
+  --gradient-content: linear-gradient(to right, #c7c9cc 0%, #3d3d3d 100%);
 
   /* Typography */
   --ff-roboto-flex: "Roboto Flex", sans-serif;
@@ -86,6 +86,14 @@ body {
 .subtitle {
   font: 400 1rem/1.5 var(--ff-roboto-mono);
   color: var(--content-secondary);
+
+  /* Recorta o background do tamanho da letra */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  background-image: var(--gradient-content);
+  
 }
 
 label {

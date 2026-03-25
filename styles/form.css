@@ -34,16 +34,22 @@
     }
 
     & input[type="text"] {
+
       width: 5.375rem;
-      outline: none;
-      border: none;
+      outline: 2px solid transparent;
+      
+      border: 2px solid transparent;
+      border-radius: .5rem;
+      
      
-      background-color: transparent;
+      background-color: var(--background-secondary);
+      padding: .5rem;
       color: var(--content-primary);
 
       text-align: center;
       font-size: 2rem;
+
+      
     }
-  }
- 
+  } 
 }
