@@ -71,6 +71,7 @@ body {
 
 }
 
+/* Padronização de textos(H1, H2, LABEL E ETC.) */
 .h1 {
   font: 700 2.5rem/1.3 var(--ff-sora);
   color: var(--content-primary);
@@ -92,7 +93,7 @@ label {
   font: 400 0.875rem/1.5 var(--ff-roboto-flex);
 }
 
-
+/* Header da página */
 .header {
   max-width:32rem;
   width:100%;

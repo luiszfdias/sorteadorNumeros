@@ -58,27 +58,27 @@
         </div>
 
         <!-- Botão verificação: repetição -->
-        <div>
-        <label id="btn-repeat"  for="repeat">
-          <input type="button"  name="repeat"/>
-        </label>
-        <p>Não repetir números</p>
+        <div class="toggle-repeat">
+          <input type="checkbox" name="btn-repeat" id="btn-repeat">
+          <label for="btn-repeat">
+            <span></span>
+          </label>
+          <p>Não repetir números</p>
         </div>
 
       </fieldset>
       <!-- Fim Fieldset -->
       <!-- Botão para realizar sorteio -->
-        <label class="btn-draw"> 
-         <input type="submit" id="sortear" 
-         value="sortear" 
-         class="h2"/>
-         
-          <img src="/assets/icons/arrow-right.svg" alt="Seta para direita(Sortear número)"/>
+        <label class="btn-draw h2" for="draw"> 
+         <input type="submit" id="draw" 
+         value="draw"/>
+         Sortear
         </label>
       <!-- Fim botão sorteio -->
     </form>
     <!-- === FIM FORM === -->
      <footer class="infos">
+      <!-- Bloco de texto -->
        <div>
         <!-- Icone de informações -->    
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -92,7 +92,7 @@
           </p>
           O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.
       </div>
-
+      <!-- Bloco de texto -->
       <div>
         <!-- Icone de informações -->
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

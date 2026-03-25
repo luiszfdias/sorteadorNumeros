@@ -1,29 +1,77 @@
-#btn-repeat {
-position: relative;
-display: flex;
-height: 1.25rem;
-width: 2rem;
-z-index: 0;
+.toggle-repeat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 
-border: none;
-outline: none;
-border-radius: 1rem;
-background: var(--gradient-background);
+  & input[type="checkbox"]{
+    display: none;
+  }
 
-&::after {
-  content: "";
-  position: absolute;
-  display: inline-block;
-  width: 0.875rem;
-  height: 0.875rem;
+  & span {
+    position: relative;
+    display: flex;
+    height: 1.25rem;
+    width: 2rem;
+     
+    z-index: 0;
+    margin-right: .20rem;
+    background: var(--gradient-background);
+    
+    border: none;
+    outline: none;
+    border-radius: 1rem;
 
-  overflow: hidden;
-  transform: translateY(-50%);
-  top: 50%;
-  z-index: 1;
-  left: 3px;
-   
-  border-radius: 50%;
-  background-color: var(--content-primary);
+    text-align: right;
+    cursor: pointer;
+
+
+    &::before {
+      content: "";
+      position: absolute;
+      display: inline-block;
+      width: 0.875rem;
+      height: 0.875rem;
+     
+      top: 50%;
+      transform: translateY(-50%);
+      right: 3px;
+      z-index: 1;
+      
+      overflow: hidden;
+      
+      border-radius: 50%;
+      background-color: var(--content-primary);
+    }
+  }
 }
+
+
+.btn-draw {
+  display: flex;
+  width: 100%;
+  
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  margin-block: 2rem;
+
+  cursor: pointer;
+  border-radius: 0.5rem;
+  background-color: var(--background-gray);
+
+  & #draw {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.5rem;
+
+    background-image: url("/assets/icons/arrow-right.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
 }
