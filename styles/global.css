@@ -116,3 +116,29 @@ label {
     text-transform: uppercase;
   }
 }
+
+@media (width > 50rem) {
+  body {
+    max-width: 68.65rem;
+    width: 100%;
+    margin-top: 3rem;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .header {
+    max-width: 31.75rem;
+    gap: 5rem;
+    & #logo {
+      margin: 0;
+    }
+  }
+
+  .subtitle {
+    margin-bottom: 0.75rem;
+  }
+
+  .h1 {
+    font-size: 4.5rem;
+  }
+}

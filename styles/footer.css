@@ -18,3 +18,26 @@ footer {
     }
   }
 }
+
+@media (width > 50rem) {
+  footer {
+    max-width: 24rem;
+    font-size: 0.75rem;
+
+    & .info-wrapper {
+      margin-top: 0;
+      margin-bottom: 2rem;
+      gap: 2.5rem;
+      & p {
+        padding-left: 2rem;
+      }
+      
+      & .info-header {
+        & h3 {
+          font-size: 0.75rem;
+        }
+
+      }
+    }
+  }
+}

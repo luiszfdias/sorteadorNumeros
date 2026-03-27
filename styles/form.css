@@ -1,55 +1,62 @@
 .form {
   display: grid;
-  margin: 1.5rem;
-  gap: 2.5rem;
 
   & legend {
     gap: .125rem;
   }
-}
 
-.fieldset-contain {
-  border: none;
-  outline: none;
-}
-
-.contain-draw{
-  display: grid;
-  grid-auto-flow: column;
-  margin-block: 2.5rem;
-  align-items: start;
+  .fieldset-contain {
+    border: none;
+    outline: none;
   
+    .contain-draw{
+      display: grid;
+      grid-auto-flow: column;
+      margin-block: 2.5rem;
+      align-items: start;
+      
 
-  & .num-draw {
-    display: grid;
-    grid-auto-flow: row;
-    width: 5.375rem;
-    gap: .5rem;
-    text-transform: uppercase;
+      & .num-draw {
+        display: grid;
+        grid-auto-flow: row;
+        max-width: 5.375rem;
+        gap: .5rem;
+        text-transform: uppercase;
 
-    & label {
-      justify-content: center;
-      font-size: var(--text-md);
-      font-weight: 700;
+        & label {
+          justify-content: center;
+          font-size: var(--text-md);
+          font-weight: 700;
+        }
+
+        & input[type="text"] {
+          max-width: 5.375rem;
+          outline: 2px solid transparent;
+          
+          border: 2px solid transparent;
+          border-radius: .5rem;
+          
+        
+          background-color: var(--background-secondary);
+          padding: .5rem;
+          color: var(--content-primary);
+
+          text-align: center;
+          font-size: 2rem;    
+        }
+      } 
+    }
+  }
+}
+@media (width > 50rem) {
+  .form {
+    max-width: 38rem;
+    padding-left: 4rem;
+    margin-top: 5rem;
     }
 
-    & input[type="text"] {
+  .num-draw {
+    width: 5.5rem;
 
-      width: 5.375rem;
-      outline: 2px solid transparent;
-      
-      border: 2px solid transparent;
-      border-radius: .5rem;
-      
-     
-      background-color: var(--background-secondary);
-      padding: .5rem;
-      color: var(--content-primary);
-
-      text-align: center;
-      font-size: 2rem;
-
-      
-    }
-  } 
+  }
 }
