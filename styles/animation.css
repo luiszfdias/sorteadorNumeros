@@ -1,0 +1,51 @@
+.result-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  aspect-ratio: 1/1;
+  border-radius: 0.9rem;
+  background: var(--content-brand);
+  color: transparent;
+  transform-origin: center;
+  will-change: transform, opacity, border-radius, color;
+  animation: result-spin-reveal 2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes result-spin-reveal {
+  0% {
+    transform: translateY(-32px) rotate(-18deg) scale(0.7);
+    opacity: 0;
+    border-radius: 1rem;
+  }
+
+  18% {
+    transform: translateY(-14px) rotate(168deg) scale(0.88);
+    opacity: 0.95;
+    border-radius: 0.8rem;
+  }
+
+  36% {
+    transform: translateY(-8px) rotate(328deg) scale(0.95);
+    opacity: 1;
+    border-radius: 0.65rem;
+  }
+
+  56% {
+    transform: translateY(-4px) rotate(520deg) scale(0.98);
+    border-radius: 0.55rem;
+  }
+
+  76% {
+    transform: translateY(-2px) rotate(690deg) scale(0.99);
+    border-radius: 0.5rem;
+    color: var(--color-invert);
+  }
+
+  100% {
+    transform: translateY(0) rotate(720deg) scale(1);
+    opacity: 1;
+    border-radius: 0.45rem;
+    color: var(--content-brand);
+  }
+}

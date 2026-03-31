@@ -58,17 +58,20 @@ body {
   max-width: 32rem;
   width: 100%;
   display: grid;
-  align-items: start; 
+  align-items: start;
   margin-inline: auto;
   padding: 2rem;
   overflow-x: hidden;
-  
+
   color: var(--content-tertiary);
   background: var(--background-primary) url(../assets/background.svg) center /
-  cover no-repeat;
-  
-  font: 400 0.875rem/1.5 var(--ff-roboto-flex);
+    cover no-repeat;
 
+  font: 400 0.875rem/1.5 var(--ff-roboto-flex);
+}
+
+.ocult {
+  display: none;
 }
 
 /* Padronização de textos(H1, H2, LABEL E ETC.) */
@@ -79,7 +82,7 @@ body {
 
 .h2 {
   font: 700 1.25rem/1.5 var(--ff-roboto-flex);
-  text-transform: uppercase; 
+  text-transform: uppercase;
   color: var(--content-primary);
 }
 
@@ -93,7 +96,6 @@ body {
 
   -webkit-text-fill-color: transparent;
   background-image: var(--gradient-content);
-  
 }
 
 label {
@@ -103,11 +105,11 @@ label {
 
 /* Header da página */
 .header {
-  max-width:32rem;
-  width:100%;
-  display:grid;
-  padding-bottom: 1.5rem;  
-  gap: .5rem;
+  max-width: 32rem;
+  width: 100%;
+  display: grid;
+  padding-bottom: 1.5rem;
+  gap: 0.5rem;
   & #logo {
     margin-inline: auto;
   }
