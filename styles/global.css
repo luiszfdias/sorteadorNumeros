@@ -52,20 +52,24 @@
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
+
+  --arrow-right: url("/assets/icons/arrow-right.svg");
+  --reload: url("/assets/icons/reload.svg");
 }
 
 body {
   max-width: 32rem;
   width: 100%;
+  height: 100%;
   display: grid;
   align-items: start;
-  margin-inline: auto;
   padding: 2rem;
+  margin-inline: auto;
   overflow-x: hidden;
 
-  color: var(--content-tertiary);
   background: var(--background-primary) url(../assets/background.svg) center /
     cover no-repeat;
+  color: var(--content-tertiary);
 
   font: 400 0.875rem/1.5 var(--ff-roboto-flex);
 }
@@ -123,8 +127,8 @@ label {
   body {
     max-width: 68.65rem;
     width: 100%;
-    margin-top: 3rem;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns: 32rem 32rem;
     align-items: center;
   }
 

@@ -6,7 +6,10 @@ const minInput = document.getElementById("min");
 const maxInput = document.getElementById("max");
 const quantityInput = document.getElementById("quantity");
 
-const btnRepeat = document.querySelector(".btn-radio");
+const repeatInput = document.querySelector(".btn-radio");
+const btnChecked = document.querySelector("#btn-wrapper");
+const btnRepeat = document.querySelector("#btn-repeat");
+
 //Lista de números criados
 const resultContent = document.querySelector(".result-content");
 
@@ -14,35 +17,43 @@ const resultContent = document.querySelector(".result-content");
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 //MAIN
 btnRepeat.addEventListener("change", (e) => {
-  const btnChecked = document.querySelector("#btn-wrapper");
-
   if (e.target.checked) {
     btnChecked.classList.add("toggle-checked");
+    console.log(document.querySelector("#btn-repeat"));
+    console.log(btnRepeat.checked);
   } else {
     btnChecked.classList.remove("toggle-checked");
+    console.log(btnRepeat.checked);
   }
 });
 
 //Envio da informações escritas(números quantidades)
 form.addEventListener("submit", async (e) => {
   e.preventDefault(); //Prevenção de reset
+
+  //Altera texto do botão
+  const draw = document.querySelector(".btn-draw");
+  draw.textContent = "Sortear novamente";
+  draw.classList.add("btn-drawn");
   //Conversão de valores de inputs para números
   const min = Number(minInput.value);
   const max = Number(maxInput.value);
   const quantity = Number(quantityInput.value);
-  //Oculta a seleção de números
+
   selectionContent.classList.add("ocult"); //Mostra números sorteados
   resultContent.classList.remove("ocult");
-  resultContent.innerHTML = ""; // Limpa resultados anteriores antes de um novo sorteio
+
   const userNumbers = []; //Cria array de números já selecionados
   //Cria um loop para sortear a quantidade de números exigida
   for (let i = 1; i <= quantity; i++) {
     //Cria os números aleátórios
-    if (btnChecked.checked) {
-      let randomNumber;
+    let randomNumber;
+
+    if (btnRepeat.checked) {
       do {
         randomNumber = Math.floor(Math.random() * (max - min + 1) + min);
-      } while (userNumbers.includes(randomNumber));
+      } while (userNumbers.includes(randomNumber)); //Confere se ja foi exibido o número
+      userNumbers.push(randomNumber); //Adiciona o número há lista
     } else {
       randomNumber = Math.floor(Math.random() * (max - min + 1) + min);
     }

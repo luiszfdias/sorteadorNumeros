@@ -4,7 +4,7 @@
   align-items: center;
   gap: 0.5rem;
 
-  & input[type="checkbox"]{
+  & input[type="checkbox"] {
     display: none;
   }
 
@@ -13,11 +13,11 @@
     display: flex;
     height: 1.25rem;
     width: 2rem;
-     
+
     z-index: 0;
-    margin-right: .20rem;
+    margin-right: 0.2rem;
     background: var(--background-gray);
-    
+
     border: none;
     outline: none;
     border-radius: 1rem;
@@ -25,21 +25,20 @@
     text-align: right;
     cursor: pointer;
 
-
     &::before {
       content: "";
       position: absolute;
       display: inline-block;
       width: 0.875rem;
       height: 0.875rem;
-     
+
       top: 50%;
       transform: translateY(-50%);
       left: 3px;
       z-index: 1;
-      
+
       overflow: hidden;
-      
+
       border-radius: 50%;
       background-color: var(--content-primary);
       transition: left 0.3s ease;
@@ -61,7 +60,7 @@
 .btn-draw {
   display: flex;
   width: 100%;
-  
+
   align-items: center;
   justify-content: center;
   padding: 1rem;
@@ -71,7 +70,7 @@
   border-radius: 0.5rem;
   background-color: var(--background-gray);
 
-  font:600 1rem/1.5 var(--ff-roboto-flex);
+  font: 600 1rem/1.5 var(--ff-roboto-flex);
 
   & #draw {
     display: none;
@@ -84,27 +83,49 @@
     height: 1.5rem;
     margin-left: 0.5rem;
 
-    background-image: url("/assets/icons/arrow-right.svg");
+    background-image: var(--arrow-right);
     background-size: contain;
     background-repeat: no-repeat;
 
     transition: background-image 0.5s ease;
-    
-  }
-  
-  &:hover::after {
-   animation: arrowIn 1s linear running;    
   }
 
+  &:hover::after {
+    animation: arrowIn 1s linear running;
+  }
+}
+
+.btn-drawn {
+  &::after {
+    content: "";
+    background-image: var(--reload);
+
+    transition: background-image 0.1s ease;
+  }
+  &:hover::after {
+    animation: repeatIn 1s linear;
+  }
 }
 @keyframes arrowIn {
   0% {
     transform: translateX(0);
   }
   50% {
-    transform: translateX(.25rem);
+    transform: translateX(0.25rem);
   }
   100% {
-    transform: translateX(.5rem);
+    transform: translateX(0.5rem);
+  }
+}
+
+@keyframes repeatIn {
+  0% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }
