@@ -5,6 +5,7 @@ const selectionContent = document.querySelector(".selection-content");
 const minInput = document.getElementById("min");
 const maxInput = document.getElementById("max");
 const quantityInput = document.getElementById("quantity");
+const inputsText = document.querySelectorAll("input[type='text']");
 
 const repeatInput = document.querySelector(".btn-radio");
 const btnChecked = document.querySelector("#btn-wrapper");
@@ -16,16 +17,19 @@ const resultContent = document.querySelector(".result-content");
 //Cria uma "Promessa" que recebe a função de timer
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 //MAIN
+inputsText.oninput = () => {
+  let value = inputsText.value.replace(/\D/g, "");
+  value = Number(value);
+};
+
 btnRepeat.addEventListener("change", (e) => {
   if (e.target.checked) {
     btnChecked.classList.add("toggle-checked");
-    console.log(document.querySelector("#btn-repeat"));
-    console.log(btnRepeat.checked);
   } else {
     btnChecked.classList.remove("toggle-checked");
-    console.log(btnRepeat.checked);
   }
 });
+console.log(document.querySelector(".result-content"));
 
 //Envio da informações escritas(números quantidades)
 form.addEventListener("submit", async (e) => {

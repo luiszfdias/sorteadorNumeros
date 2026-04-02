@@ -1,10 +1,7 @@
 .result-content {
+  height: 21.5rem;
   border: none;
   outline: none;
-  width: 100%;
-  & legend {
-    margin-block: 5rem;
-  }
 }
 
 .result-wrapper {

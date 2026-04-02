@@ -60,12 +60,12 @@
 body {
   max-width: 32rem;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   display: grid;
   align-items: start;
   padding: 2rem;
   margin-inline: auto;
-  overflow-x: hidden;
+  outline: none;
 
   background: var(--background-primary) url(../assets/background.svg) center /
     cover no-repeat;
@@ -135,6 +135,7 @@ label {
   .header {
     max-width: 31.75rem;
     gap: 5rem;
+    margin-top: 5rem;
     & #logo {
       margin: 0;
     }
