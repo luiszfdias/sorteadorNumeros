@@ -1,10 +1,8 @@
 //ESCOPO GLOBAL
+
 //Informações do formulário inputs
 const form = document.querySelector("form");
 const selectionContent = document.querySelector(".selection-content");
-const minInput = document.getElementById("min");
-const maxInput = document.getElementById("max");
-const quantityInput = document.getElementById("quantity");
 const inputsText = document.querySelectorAll("input[type='text']");
 
 const repeatInput = document.querySelector(".btn-radio");
@@ -14,59 +12,89 @@ const btnRepeat = document.querySelector("#btn-repeat");
 //Lista de números criados
 const resultContent = document.querySelector(".result-content");
 
-//Cria uma "Promessa" que recebe a função de timer
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 //MAIN
-inputsText.oninput = () => {
-  let value = inputsText.value.replace(/\D/g, "");
-  value = Number(value);
-};
-
-btnRepeat.addEventListener("change", (e) => {
-  if (e.target.checked) {
-    btnChecked.classList.add("toggle-checked");
-  } else {
-    btnChecked.classList.remove("toggle-checked");
-  }
+inputsText.forEach((input) => {
+  input.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, "");
+  });
 });
-console.log(document.querySelector(".result-content"));
 
-//Envio da informações escritas(números quantidades)
-form.addEventListener("submit", async (e) => {
-  e.preventDefault(); //Prevenção de reset
+const userNumbers = []; //Cria array de números já selecionados
+//Cria um loop para sortear a quantidade de números exigida
 
-  //Altera texto do botão
-  const draw = document.querySelector(".btn-draw");
-  draw.textContent = "Sortear novamente";
-  draw.classList.add("btn-drawn");
-  //Conversão de valores de inputs para números
-  const min = Number(minInput.value);
-  const max = Number(maxInput.value);
-  const quantity = Number(quantityInput.value);
+function awaitTime(ms) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(ms);
+    }, 1500);
+  });
+}
 
-  selectionContent.classList.add("ocult"); //Mostra números sorteados
-  resultContent.classList.remove("ocult");
-
-  const userNumbers = []; //Cria array de números já selecionados
-  //Cria um loop para sortear a quantidade de números exigida
-  for (let i = 1; i <= quantity; i++) {
+function raffling() {
+  const minValue = parseInt(form.minInput.value);
+  const maxValue = parseInt(form.maxInput.value);
+  const quantityValue = parseInt(form.quantityInput.value);
+  for (let i = 1; i <= quantityValue; i++) {
     //Cria os números aleátórios
     let randomNumber;
 
     if (btnRepeat.checked) {
       do {
-        randomNumber = Math.floor(Math.random() * (max - min + 1) + min);
+        randomNumber = Math.floor(
+          Math.random() * (maxValue - minValue + 1) + minValue,
+        );
       } while (userNumbers.includes(randomNumber)); //Confere se ja foi exibido o número
       userNumbers.push(randomNumber); //Adiciona o número há lista
     } else {
-      randomNumber = Math.floor(Math.random() * (max - min + 1) + min);
+      randomNumber = Math.floor(
+        Math.random() * (maxValue - minValue + 1) + minValue,
+      );
+      userNumbers.push(randomNumber);
     }
-    const numSelect = document.createElement("span"); //Cria no documento uma "caixa" para o número sorteado
-    numSelect.classList.add("result-wrapper"); //Adiciona classe de animação a "caixa" do número
-    numSelect.textContent = randomNumber; //adiciona o valor dos números aleatórios para a caixa criada
-
-    resultContent.append(numSelect); //Fieldset(result-content) recebe números sorteados
-
-    await delay(1500);
   }
-});
+  return;
+}
+
+async function createDrawn() {
+  try {
+    // Tudo que pode dar erro fica aqui dentro
+    raffling();
+
+    for (let i = 0; i < userNumbers.length; i++) {
+      const numSelect = document.createElement("span");
+      numSelect.classList.add("result-wrapper");
+      numSelect.textContent = userNumbers[i];
+
+      resultContent.append(numSelect);
+      await awaitTime(1500);
+    }
+  } catch (error) {
+    // O que fazer se der erro
+    console.error("Erro ao gerar sorteio:", error.message);
+    alert("Ocorreu um erro inesperado. Tente novamente.");
+  }
+}
+
+//Envio da informações escritas(números quantidades)
+form.onsubmit = (e) => {
+  e.preventDefault(); //Prevenção de reset
+
+  if (
+    isNaN(form.quantityInput.value) ||
+    isNaN(form.minInput.value) ||
+    isNaN(form.maxInput.value)
+  ) {
+    alert("Por favor, insira apenas números nos campos.");
+    return;
+  }
+
+  //Altera texto do botão
+  const draw = document.querySelector(".btn-draw");
+  draw.textContent = "Sortear novamente";
+  draw.classList.add("btn-drawn");
+
+  selectionContent.classList.add("ocult"); //Mostra números sorteados
+  resultContent.classList.remove("ocult");
+
+  createDrawn();
+};
