@@ -25,74 +25,71 @@
       </span>
     </header>
     <!-- === FIM HEADER === -->
-    <!-- === INÍCIO FORM -->
-    <form class="form">
-      <!-- Início Fieldset Conteúdo para definir números do sorteio -->
-      <fieldset class="selection-content">
-        <legend>
-          <h2 class="h2">Quero sortear:</h2>
-          <p>
-            Defina o intervalo e a quantidade de números, clique em "Sortear" e
-            veja os resultados na tela. É rápido e fácil!
-          </p>
-        </legend>
-        <div class="contain-draw">
-          <!-- Quantidade de números a exibir -->
-          <div class="num-draw">
-            <label for="quantityInput" aria-label="Quantidade de números"
-              >Números:
+    <main>
+      <!-- === INÍCIO FORM -->
+      <form class="form">
+        <!-- Início Fieldset Conteúdo para definir números do sorteio -->
+        <fieldset class="selection-content">
+          <legend>
+            <h2 class="h2">Quero sortear:</h2>
+            <p>
+              Defina o intervalo e a quantidade de números, clique em "Sortear"
+              e veja os resultados na tela. É rápido e fácil!
+            </p>
+          </legend>
+          <div class="contain-draw">
+            <!-- Quantidade de números a exibir -->
+            <div class="num-draw">
+              <label for="quantityInput" aria-label="Quantidade de números"
+                >Números:
+              </label>
+              <input type="text" id="quantityInput" name="quantityInput" />
+            </div>
+            <!-- Número minímo -->
+            <div class="num-draw">
+              <label for="minInput" aria-label="Menor número do sorteio">
+                De:</label
+              >
+              <input type="text" id="minInput" name="minInput" />
+            </div>
+            <!-- Número máximo  -->
+            <div class="num-draw">
+              <label for="maxInput" aria-label="Maior número do sorteio"
+                >Até:</label
+              >
+              <input type="text" id="maxInput" name="maxInput" />
+            </div>
+          </div>
+
+          <!-- Botão verificação: repetição -->
+          <div class="btn-radio">
+            <input
+              type="checkbox"
+              name="btn-repeat"
+              id="btn-repeat"
+              aria-label="Não repetir números"
+            />
+            <label id="btn-wrapper" for="btn-repeat">
+              <span></span>
             </label>
-            <input type="text" id="quantityInput" name="quantityInput" />
+            <p>Não repetir números</p>
           </div>
-          <!-- Número minímo -->
-          <div class="num-draw">
-            <label for="minInput" aria-label="Menor número do sorteio">
-              De:</label
-            >
-            <input type="text" id="minInput" name="minInput" />
-          </div>
-          <!-- Número máximo  -->
-          <div class="num-draw">
-            <label for="maxInput" aria-label="Maior número do sorteio"
-              >Até:</label
-            >
-            <input type="text" id="maxInput" name="maxInput" />
-          </div>
-        </div>
+        </fieldset>
+        <!-- Fim Fieldset selection-content -->
+        <!-- Fim botão sorteio -->
+      </form>
+      <!-- === FIM FORM === -->
 
-        <!-- Botão verificação: repetição -->
-        <div class="btn-radio">
-          <input
-            type="checkbox"
-            name="btn-repeat"
-            id="btn-repeat"
-            aria-label="Não repetir números"
-          />
-          <label id="btn-wrapper" for="btn-repeat">
-            <span></span>
-          </label>
-          <p>Não repetir números</p>
-        </div>
-      </fieldset>
-      <!-- Fim Fieldset selection-content -->
-
-      <!-- Início Fieldset Conteúdo que exibe o resultado (ANIMAÇÃO)-->
-      <fieldset class="result-content ocult" aria-live="polite">
-        <legend>
-          <h2 class="h2">Resultado do Sorteio</h2>
-          <h3 class="items">Resultado</h3>
-        </legend>
-      </fieldset>
-      <!-- Fim Fieldset result-content -->
+      <!-- Início Conteúdo que exibe o resultado (ANIMAÇÃO) result-content-->
+      <div class="result-content ocult" aria-live="polite"></div>
+      <!-- Fim result-content -->
 
       <!-- Botão para realizar sorteio -->
       <label class="btn-draw h2" for="draw">
         <input type="submit" id="draw" value="draw" />
         Sortear
       </label>
-      <!-- Fim botão sorteio -->
-    </form>
-    <!-- === FIM FORM === -->
+    </main>
 
     <footer class="infos">
       <!-- Bloco de texto -->
