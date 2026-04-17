@@ -20,12 +20,12 @@
     <header class="header">
       <img src="assets/logo.svg" id="logo" alt="Logo do site 'numbers'" />
       <span>
-        <p class="subtitle">ONLINE - GRATUITO</p>
-        <h1 class="h1">Sorteador de números</h1>
-      </span>
-    </header>
-    <!-- === FIM HEADER === -->
-    <main>
+          <p class="subtitle">ONLINE - GRATUITO</p>
+          <h1 class="h1">Sorteador<br /> de números</h1>
+        </span>
+      </header>
+      <!-- === FIM HEADER === -->
+      
       <!-- === INÍCIO FORM -->
       <form class="form">
         <!-- Início Fieldset Conteúdo para definir números do sorteio -->
@@ -76,20 +76,21 @@
           </div>
         </fieldset>
         <!-- Fim Fieldset selection-content -->
+
+        <!-- Início Fieldset Conteúdo que exibe o resultado (ANIMAÇÃO)-->
+        <fieldset class="result-content ocult" aria-live="polite"></fieldset>
+        <!-- Fim Fieldset result-content -->
+
+        <!-- Botão para realizar sorteio -->
+        <label class="btn-draw h2" for="draw">
+          <input type="submit" id="draw" value="draw" />
+          Sortear
+        </label>
+      </fieldset>
         <!-- Fim botão sorteio -->
       </form>
       <!-- === FIM FORM === -->
-
-      <!-- Início Conteúdo que exibe o resultado (ANIMAÇÃO) result-content-->
-      <div class="result-content ocult" aria-live="polite"></div>
-      <!-- Fim result-content -->
-
-      <!-- Botão para realizar sorteio -->
-      <label class="btn-draw h2" for="draw">
-        <input type="submit" id="draw" value="draw" />
-        Sortear
-      </label>
-    </main>
+   
 
     <footer class="infos">
       <!-- Bloco de texto -->

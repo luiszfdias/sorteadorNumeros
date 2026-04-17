@@ -1,8 +1,9 @@
 .form {
   width: 100%;
-  height: 21.5rem;
+  height: 20rem;
   display: grid;
   border: none;
+  align-items: start;
   & legend {
     gap: 0.125rem;
   }

@@ -72,6 +72,8 @@
 
   font: 600 1rem/1.5 var(--ff-roboto-flex);
 
+  transition: all 2s ease;
+
   & #draw {
     display: none;
   }

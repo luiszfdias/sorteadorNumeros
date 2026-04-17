@@ -1,7 +1,8 @@
 .result-content {
-  height: 21.5rem;
+  height: auto;
   border: none;
   outline: none;
+  transition: max-height 0.5s ease;
 }
 
 .result-wrapper {

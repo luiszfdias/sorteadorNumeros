@@ -44,8 +44,10 @@ draw.addEventListener("click", (e) => {
   if (errors()) {
     return; // Se houver erros, interrompe a execução
   }
-
-  updateTotals(); //Atualiza o contador de sorteios
+  //Altera texto do botão
+  const draw = document.querySelector(".btn-draw");
+  draw.textContent = "Sortear novamente";
+  draw.classList.add("btn-drawn");
 
   selectionContent.classList.add("ocult"); //Mostra números sorteados
   resultContent.classList.remove("ocult");
